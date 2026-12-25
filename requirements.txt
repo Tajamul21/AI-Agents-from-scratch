@@ -1,0 +1,4 @@
+# Python packages for EN.601.213 AI Agents from Scratch
+# Install with:  python -m pip install -r requirements.txt
+ollama>=0.6.0
+notebook>=7.0

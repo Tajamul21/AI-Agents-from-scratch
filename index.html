@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EN.601.213: AI Agents from Scratch | Jay Term 2027</title>
+  <meta name="description" content="AI Agents from Scratch: Build, Evaluate, and Secure Autonomous Systems (EN.601.213). A one-credit, hands-on Jay Term 2027 course at Johns Hopkins University.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Agents from Scratch (EN.601.213), Jay Term 2027">
+  <meta property="og:description" content="Build a tool-using agent from scratch in Python, then evaluate it and secure it. Johns Hopkins University, January 11 to 22, 2027.">
+  <meta name="theme-color" content="#002d72">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.className += " js";</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- =============================== Navbar =============================== -->
+<nav class="navbar" aria-label="Course sections">
+  <div class="navbar-inner">
+    <a class="brand" href="#top">EN.601.213</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#assignments">Assignments</a></li>
+      <li><a href="#project">Final Project</a></li>
+      <li><a href="#setup">Setup</a></li>
+      <li><a href="#conduct">Conduct</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- =============================== Header =============================== -->
+<header class="course-header" id="top">
+  <div class="header-marks">
+  <!-- University shield, linked to the Department of Computer Science. -->
+  <a class="jhu-logo" href="https://www.cs.jhu.edu/"><img src="assets/img/jhu-shield.png" alt="Johns Hopkins University" width="82" height="88"></a>
+  </div>
+
+  <h1>EN.601.213 AI Agents from Scratch <span class="subtitle">Build, Evaluate, and Secure Autonomous Systems</span></h1>
+  <p class="term">Johns Hopkins University – Jay Term 2027</p>
+</header>
+
+<main id="main">
+
+<!-- ============================ Introduction ============================ -->
+<section class="sec intro" aria-label="About the course">
+  <p>Language-model agents are programs that let a language model call tools, read the results, and decide what to do next. The same loop now sits inside most coding assistants and chat products. This course teaches the engineering behind it by having you build one: you will write a complete tool-using agent from scratch in Python, without agent frameworks, then give it retrieval and memory, measure it with an evaluation harness, and defend it against prompt injection and tool misuse. Each two-hour meeting pairs a lecture with a guided lab that adds one capability to your own agent.</p>
+
+  <p><strong>Note:</strong> The language model is a component in this course, not the subject. We use small open-weight models as they are and do not study or train transformer architectures. Everything runs on your own laptop or on a free cloud notebook, with no paid APIs and nothing to buy.</p>
+
+  <p><strong>Prerequisites</strong>:</p>
+  <ul>
+    <li>Prior experience in Python programming is required: one of EN.500.112, EN.500.113, EN.500.132, EN.500.133, or EN.601.220. If your Python is rusty, work through the <a href="https://github.com/Tajamul21/AI-Agents-from-scratch/blob/main/labs/python_refresher.ipynb">Python refresher</a> before the first meeting.</li>
+    <li>A laptop you can bring to class. Models run locally on typical laptops with 8 GB of RAM; if yours cannot run them, you will use the same notebooks on the free tier of Google Colab.</li>
+    <li>No background in machine learning or language models is assumed.</li>
+  </ul>
+
+  <p><strong>By the end of the course</strong> you will be able to:</p>
+  <ul>
+    <li>implement a working tool-using agent from scratch in Python, without agent frameworks;</li>
+    <li>extend an agent with retrieval and memory, and explain the design trade-offs;</li>
+    <li>build a small evaluation harness and measure an agent’s success rate, failure modes, and cost;</li>
+    <li>identify common security risks, such as prompt injection and tool misuse, and apply safeguards.</li>
+  </ul>
+
+  <p><strong>Related course at Hopkins</strong>: Artificial Agents (EN.601.470) also studies how an agent chooses actions. This course is a short, practical complement: agents here work with files, code, and documents, and two of the seven meetings are about evaluating and securing them.</p>
+</section>
+
+<!-- ============================ Course staff ============================
+     Photos are square images in assets/img/ (the page shows them as circles).
+     To add a TA or course assistant, copy the whole <a class="person"> block.
+     assets/img/instructor-placeholder.svg is a stand-in for anyone without a photo. -->
+<div class="band">
+  <section class="people" aria-label="Course staff">
+    <a class="person" href="https://www.tajamulashraf.com">
+      <img class="photo" src="assets/img/instructor.jpg" alt="" width="120" height="120">
+      <span class="name">Tajamul Ashraf</span>
+      <span class="role">Instructor</span>
+    </a>
+  </section>
+</div>
+
+<!-- ============================== Logistics ============================== -->
+<section class="sec" id="logistics">
+  <h2>Logistics</h2>
+  <ul>
+    <li><strong>Classes:</strong> Seven two-hour meetings on Mondays, Tuesdays, Wednesdays, and Fridays, 10:00 AM to 12:00 PM, in Hodson 315 on the Homewood campus.
+      <ul>
+        <li>Week 1: Mon Jan 11, Tue Jan 12, Wed Jan 13, Fri Jan 15</li>
+        <li>Week 2: Tue Jan 19, Wed Jan 20, Fri Jan 22 (no class on Mon Jan 18, Martin Luther King Jr. Day)</li>
+      </ul>
+    </li>
+    <li><strong>Optional labs:</strong> Thu Jan 14 (setup and homework help) and Thu Jan 21 (final project support). They are ungraded and attendance is not required. Time and room TBA.</li>
+    <li><strong>Office hours:</strong> TBA.</li>
+    <li><strong>Contact:</strong> Email Tajamul at <a href="mailto:tashraf4@jhu.edu">tashraf4@jhu.edu</a>.</li>
+    <li><strong>Credit:</strong> 1 credit (EN.601.213, section 12), graded Satisfactory/Unsatisfactory.</li>
+    <li><strong>Course grade:</strong> Your grade is based on participation in the in-class labs and the red-team exercise (20%), three homework assignments (40%), a security patch after the red-team exercise (10%), and a final project (30%). An S requires at least 70% overall and a completed final project.</li>
+    <li><strong>Workload:</strong> About 14 hours in class and about 24 hours of work outside class.</li>
+    <li><strong>Accommodations:</strong> If you need an accommodation for a disability, contact <a href="https://sds.jhu.edu/homewood-hub">Student Disability Services</a> and let Tajamul know as early as you can.</li>
+    <li><strong>Changes:</strong> The schedule is tentative. Any changes will be posted on this page.</li>
+  </ul>
+</section>
+
+<hr>
+
+<!-- ============================== Schedule ==============================
+     One <tr> per meeting. To add materials, put links after the meeting title:
+       <strong>From language model to agent</strong>
+       (<a href="slides/meeting-01.pdf">slides</a>)
+     and for a notebook, the three links used in Meeting 1: view on GitHub, open in Colab, download.
+     Rows with data-date="YYYY-MM-DD" get an automatic "Next" or "Today" label. -->
+<section class="sec" id="schedule">
+  <h2>Schedule</h2>
+  <p>All meetings run from 10:00 AM to 12:00 PM. Dates are tentative, and materials will be linked here as the course goes on.</p>
+
+  <table class="schedule">
+    <colgroup>
+      <col class="col-date">
+      <col class="col-topic">
+      <col class="col-reading">
+      <col class="col-events">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">Date</th>
+        <th scope="col">Topic &amp; Materials</th>
+        <th scope="col">Reading</th>
+        <th scope="col">Homework &amp; Events</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr data-date="2027-01-11">
+        <td class="date">#1 – Mon Jan 11</td>
+        <td>
+          <strong>From language model to agent</strong>
+          (<a href="slides/meeting-01.pdf">slides</a>)
+          <ul>
+            <li>What makes a system an agent</li>
+            <li>A language model as a function from text to text</li>
+            <li>Running an open-weight model locally</li>
+            <li>Prompting basics</li>
+          </ul>
+          <p><strong>Lab 1:</strong> first model calls
+            (<a href="https://github.com/Tajamul21/AI-Agents-from-scratch/blob/main/labs/lab01_first_model_calls.ipynb">notebook</a>,
+            <a href="https://colab.research.google.com/github/Tajamul21/AI-Agents-from-scratch/blob/main/labs/lab01_first_model_calls.ipynb">Colab</a>,
+            <a href="labs/lab01_first_model_calls.ipynb" download>download</a>)</p>
+        </td>
+        <td data-label="Reading">
+          <ul>
+            <li><a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a> (Yao et al., 2023), sections 1 to 3. About 20 minutes; read before Meeting 3.</li>
+            <li>Lecture references: Russell and Norvig, <em>Artificial Intelligence: A Modern Approach</em>, 4th ed., chapter 2; <a href="https://arxiv.org/abs/2005.14165">few-shot prompting</a> (Brown et al., 2020); <a href="https://arxiv.org/abs/2201.11903">chain-of-thought prompting</a> (Wei et al., 2022); <a href="https://arxiv.org/abs/2112.09332">WebGPT</a> (Nakano et al., 2021); <a href="https://arxiv.org/abs/2302.04761">Toolformer</a> (Schick et al., 2023)</li>
+          </ul>
+        </td>
+        <td data-label="Homework &amp; events">
+          <strong>Setup</strong><br>
+          Finish the <a href="setup.html">setup guide</a> before Meeting 2<br>
+          <strong>Starter exercises, Part A</strong><br>
+          Prompts you can test
+          (<a href="https://github.com/Tajamul21/AI-Agents-from-scratch/blob/main/homework/starter_part_a_prompting.ipynb">notebook</a>,
+          <a href="https://colab.research.google.com/github/Tajamul21/AI-Agents-from-scratch/blob/main/homework/starter_part_a_prompting.ipynb">Colab</a>,
+          <a href="homework/starter_part_a_prompting.ipynb" download>download</a>)
+        </td>
+      </tr>
+
+      <tr data-date="2027-01-12">
+        <td class="date">#2 – Tue Jan 12</td>
+        <td>
+          <strong>Structured outputs and tool calling</strong>
+          <ul>
+            <li>Structured (JSON) outputs, schemas, and validation</li>
+            <li>Describing tools to a model</li>
+            <li>The protocol: the model asks, our code acts</li>
+            <li>The observe–think–act loop, traced by hand</li>
+          </ul>
+          <p><strong>Lab:</strong> structured model calls and a first tool call</p>
+        </td>
+        <td data-label="Reading">TBA</td>
+        <td data-label="Homework &amp; events">
+          <strong>Starter exercises, Part B</strong><br>
+          Structured outputs and a first tool call. Both parts are due before Meeting 3.
+        </td>
+      </tr>
+
+      <tr data-date="2027-01-13">
+        <td class="date">#3 – Wed Jan 13</td>
+        <td>
+          <strong>Tools and the agent loop from scratch</strong>
+          <ul>
+            <li>Tool schemas and function calling</li>
+            <li>A ReAct-style agent in about 100 lines of Python</li>
+            <li>Error handling, retries, and step limits</li>
+          </ul>
+          <p><strong>Lab:</strong> an agent with file, calculator, and sandboxed code tools</p>
+        </td>
+        <td data-label="Reading">TBA</td>
+        <td class="event" data-label="Homework &amp; events">
+          <strong>HW1 out</strong><br>
+          Extend your agent to solve 10 provided tasks and submit execution traces
+        </td>
+      </tr>
+
+      <tr class="aux" data-date="2027-01-14">
+        <td class="date">Thu Jan 14</td>
+        <td colspan="3">Optional lab: setup and homework help. Ungraded; time and room TBA.</td>
+      </tr>
+
+      <tr data-date="2027-01-15">
+        <td class="date">#4 – Fri Jan 15</td>
+        <td>
+          <strong>Memory, retrieval, and planning</strong>
+          <ul>
+            <li>Context limits and context engineering</li>
+            <li>Local embeddings and retrieval-augmented generation (RAG)</li>
+            <li>Plan-and-execute and self-reflection patterns</li>
+          </ul>
+          <p><strong>Lab:</strong> add retrieval over a document collection</p>
+        </td>
+        <td data-label="Reading">TBA</td>
+        <td class="event" data-label="Homework &amp; events">
+          <strong>HW2 out</strong><br>
+          Add retrieval and memory to your agent<br>
+          <strong>Project proposal</strong><br>
+          One paragraph
+        </td>
+      </tr>
+
+      <tr class="aux">
+        <td class="date">Mon Jan 18</td>
+        <td colspan="3">No class (Martin Luther King Jr. Day)</td>
+      </tr>
+
+      <tr data-date="2027-01-19">
+        <td class="date">#5 – Tue Jan 19</td>
+        <td>
+          <strong>Evaluating agents</strong>
+          <ul>
+            <li>Task success, trajectory analysis, cost and latency</li>
+            <li>Case studies of public agent benchmarks</li>
+            <li>LLM-as-judge and its pitfalls</li>
+            <li>A simple failure taxonomy</li>
+          </ul>
+          <p><strong>Lab:</strong> build an evaluation harness</p>
+        </td>
+        <td data-label="Reading">TBA</td>
+        <td class="event" data-label="Homework &amp; events">
+          <strong>HW3 out</strong><br>
+          Create a test set of 15 to 20 tasks for your project agent, run it, and report results and failure modes
+        </td>
+      </tr>
+
+      <tr data-date="2027-01-20">
+        <td class="date">#6 – Wed Jan 20</td>
+        <td>
+          <strong>Security, safety, and responsible use</strong>
+          <ul>
+            <li>Direct and indirect prompt injection</li>
+            <li>Tool misuse</li>
+            <li>Sandboxing and least privilege</li>
+            <li>Human-in-the-loop confirmation</li>
+            <li>Privacy and accountability</li>
+          </ul>
+          <p><strong>Lab:</strong> red-team exercise. Attack a classmate’s agent, then patch your own.</p>
+        </td>
+        <td data-label="Reading">
+          <ul>
+            <li>Background: <a href="https://arxiv.org/abs/2302.12173">Not what you’ve signed up for</a> (Greshake et al., 2023), on indirect prompt injection</li>
+          </ul>
+        </td>
+        <td class="event" data-label="Homework &amp; events">
+          <strong>Security patch out</strong><br>
+          Patch the vulnerabilities found in your agent during the red-team exercise
+        </td>
+      </tr>
+
+      <tr class="aux" data-date="2027-01-21">
+        <td class="date">Thu Jan 21</td>
+        <td colspan="3">Optional lab: final project support. Ungraded; time and room TBA.</td>
+      </tr>
+
+      <tr class="demo" data-date="2027-01-22">
+        <td class="date">#7 – Fri Jan 22</td>
+        <td>
+          <strong>Demo day and outlook</strong>
+          <ul>
+            <li>Five-minute student demos with Q&amp;A</li>
+            <li>Current directions: multimodal, computer-use, and multi-agent systems</li>
+            <li>Course wrap-up</li>
+          </ul>
+        </td>
+        <td data-label="Reading">TBA</td>
+        <td data-label="Homework &amp; events">
+          <strong>Final project</strong><br>
+          Live demo, plus a 2-page report on design, evaluation results, and safety measures
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+</section>
+
+<hr>
+
+<!-- ============================= Assignments ============================= -->
+<section class="sec" id="assignments">
+  <h2>Assignments</h2>
+  <p>Each assignment extends the agent you have been building in the labs. Plan on about 24 hours of work outside class over the two weeks.</p>
+  <ul>
+    <li><strong>Starter exercises</strong> (after Meetings 1 and 2, due before Meeting 3): Part A is about prompts you can test, and Part B about structured outputs and a first tool call. They are practice and are not graded, but HW1 builds directly on them. Alongside them, finish your setup and read sections 1 to 3 of the ReAct paper.</li>
+    <li><strong>HW1</strong> (after Meeting 3): extend your agent to solve 10 provided tasks, and submit its execution traces.</li>
+    <li><strong>HW2</strong> (after Meeting 4): add retrieval and memory to your agent. Your one-paragraph final project proposal goes with it.</li>
+    <li><strong>HW3</strong> (after Meeting 5): create a test set of 15 to 20 tasks for your project agent, run it, and report the results and failure modes.</li>
+    <li><strong>Security patch</strong> (after Meeting 6): fix the vulnerabilities that were found in your agent during the in-class red-team exercise.</li>
+  </ul>
+  <p>Homework counts for 40% of the course grade and the security patch for 10%. Due dates and submission instructions will be posted with each assignment.</p>
+</section>
+
+<hr>
+
+<!-- ============================ Final project ============================ -->
+<section class="sec" id="project">
+  <h2>Final Project</h2>
+  <p>The final project is a working agent that you propose, build, evaluate, and secure, and then show live on demo day.</p>
+  <ul>
+    <li><strong>Proposal</strong> (after Meeting 4): one paragraph on the agent you plan to build.</li>
+    <li><strong>Test set and evaluation</strong> (HW3, after Meeting 5): 15 to 20 tasks for your project agent, with results and failure modes.</li>
+    <li><strong>Security patch</strong> (after Meeting 6): fixes for what the red-team exercise uncovered.</li>
+    <li><strong>Demo day</strong> (Meeting 7, Fri Jan 22): a five-minute live demo, followed by questions.</li>
+    <li><strong>Report:</strong> two pages covering your design, evaluation results, and safety measures.</li>
+  </ul>
+  <p>The final project is 30% of the course grade, and a completed project is required for an S.</p>
+</section>
+
+<hr>
+
+<!-- ============================ Tools and setup ============================ -->
+<section class="sec" id="setup">
+  <h2>Tools and Setup</h2>
+  <p>Everything used in this course is free, so every student works with the same tools.</p>
+  <ul>
+    <li><strong>Models:</strong> Small open-weight models (3 to 8 billion parameters, for example from the Qwen, Llama, or Gemma families) run locally through <a href="https://ollama.com">Ollama</a>, which is free and runs on typical laptops with 8 GB of RAM.</li>
+    <li><strong>Fallback:</strong> If your laptop cannot run a model locally, you will use the same notebooks on the free tier of <a href="https://colab.research.google.com">Google Colab</a>.</li>
+    <li><strong>Software:</strong> Python and free, open-source libraries only. No paid APIs, API keys, or agent frameworks are required.</li>
+    <li><strong>Course files:</strong> Slides, lab notebooks, and starter code are in the public course repository, <a href="https://github.com/Tajamul21/AI-Agents-from-scratch">github.com/Tajamul21/AI-Agents-from-scratch</a>.</li>
+    <li><strong>Before the first meeting:</strong> Follow the <a href="setup.html">setup guide</a> (about 30 minutes), and work through the <a href="https://github.com/Tajamul21/AI-Agents-from-scratch/blob/main/labs/python_refresher.ipynb">Python refresher</a> if your Python is rusty. If setup does not work, bring the laptop anyway: the first lab begins with it, and there is optional help on Thu Jan 14.</li>
+  </ul>
+</section>
+
+<hr>
+
+<!-- ============================ Code of conduct ============================
+     Standard JHU text, kept word for word: the university's integrity statement,
+     the Computer Science Academic Integrity Policy (the italic block), where to
+     find the misconduct policies, and the equal opportunity statement. -->
+<section class="sec" id="conduct">
+  <h2>Code of Conduct</h2>
+
+  <p>The strength of the university depends on academic and personal integrity. In this course, you must be honest and truthful, abiding by the Computer Science Academic Integrity Policy:</p>
+
+  <div class="conduct-code">
+    <p>Cheating is wrong. Cheating hurts our community by undermining academic integrity, creating mistrust, and fostering unfair competition. The university will punish cheaters with failure on an assignment, failure in a course, permanent transcript notation, suspension, and/or expulsion. Offenses may be reported to medical, law or other professional or graduate schools when a cheater applies. Violations can include cheating on exams, plagiarism, reuse of assignments without permission, improper use of the Internet and electronic devices, unauthorized collaboration, alteration of graded assignments, forgery and falsification, lying, facilitating academic dishonesty, and unfair competition. Ignorance of these rules is not an excuse.</p>
+    <p>Academic honesty is required in all work you submit to be graded. Except where the instructor specifies group work, you must solve all homework and programming assignments without the help of others. For example, you must not look at anyone else’s solutions (including program code) to your homework problems. However, you may discuss assignment specifications (not solutions) with others to be sure you understand what is required by the assignment. If your instructor permits using fragments of source code from outside sources, such as your textbook or on-line resources, you must properly cite the source. Not citing it constitutes plagiarism. Similarly, your group projects must list everyone who participated.</p>
+    <p>In the above paragraph "outside sources" also include content that was produced by an AI assistant like ChatGPT. This follows either by treating the AI assistant as a person for the purposes of this policy (controversial) or acknowledging that the AI assistant was trained directly on people's original work. Thus, while you are not forbidden from using these tools, you should consider the above policy carefully and quote where appropriate. Assignments that are in large part quoted from an AI assistant are very unlikely to be evaluated positively. In addition, if a student's work is substantially identical to another student's work, that will be grounds for an investigation of plagiarism regardless of whether the prose was produced by an AI assistant.</p>
+    <p>Falsifying program output or results is prohibited. Your instructor is free to override parts of this policy for particular assignments. To protect yourself: (1) Ask the instructor if you are not sure what is permissible. (2) Seek help from the instructor, TA or CAs, as you are always encouraged to do, rather than from other students. (3) Cite any questionable sources of help you may have received.</p>
+  </div>
+
+  <p>Report any violations you witness to the instructor. You can find more information about university misconduct policies on the web for <a href="https://studentaffairs.jhu.edu/policies-guidelines/undergrad-ethics">undergraduates</a> and <a href="http://e-catalog.jhu.edu/grad-students/graduate-specificpolicies/">graduates</a> students.</p>
+
+  <p>Johns Hopkins University is committed to equal opportunity for its faculty, staff, and students. To that end, the university does not discriminate on the basis of sex, gender, marital status, pregnancy, race, color, ethnicity, national origin, age, disability, religion, sexual orientation, gender identity or expression, veteran status, military status, immigration status or other legally protected characteristic. The University's <a href="https://oie.jhu.edu/discrimination-and-harassment">Discrimination and Harassment Policy and Procedures</a> provides information on how to report or file a complaint of discrimination or harassment based on any of the protected statuses listed in the earlier sentence, and the University’s prompt and equitable response to such complaints.</p>
+</section>
+
+</main>
+
+<hr>
+
+<!-- ================================ Footer ================================ -->
+<footer class="site-footer">
+  <p>Website design adapted, with thanks, from the course page of <a href="https://self-supervised.cs.jhu.edu/fa2026/">CS 601.471/671 NLP: Self-supervised Models (Fall 2026)</a> by Daniel Khashabi.</p>
+  <p>Tajamul Ashraf, Department of Computer Science, Johns Hopkins University</p>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

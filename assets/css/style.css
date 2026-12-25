@@ -1,0 +1,680 @@
+/*
+  AI Agents from Scratch (EN.601.213), Jay Term 2027
+  Course website styles.
+
+  The look and layout follow the course page of CS 601.471/671
+  "NLP: Self-supervised Models" (Fall 2026) by Daniel Khashabi:
+  https://self-supervised.cs.jhu.edu/fa2026/
+  The CSS below was written for this site. See README.md for credits.
+*/
+
+/* ---------- Typeface (Roboto, self-hosted; license in assets/fonts/OFL.txt) ---------- */
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../fonts/roboto-300.woff") format("woff");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../fonts/roboto-300-italic.woff") format("woff");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../fonts/roboto-700.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Tokens: change colors and sizes here ---------- */
+
+:root {
+  --navy: #002d72;        /* navbar and section headings */
+  --ink: #333333;         /* body text */
+  --link: #990000;        /* links */
+  --band: #eaf2ff;        /* staff band */
+  --rule: #eeeeee;        /* dividers between sections */
+  --line: #dddddd;        /* table lines */
+  --head: #f5f5f5;        /* table header row */
+  --row: #fdfdfd;         /* table body rows */
+  --event: #fff3b0;       /* graded-work cells in the schedule */
+  --event-line: #e0a800;
+  --demo: #f0e6ff;        /* demo-day row */
+  --muted: #666666;
+  --nav-text: #ecf0f1;
+
+  --page: 970px;          /* content width */
+  --nav-h: 56px;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--nav-h) + 14px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.43;
+  color: var(--ink);
+  background: #ffffff;
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Links inside running text get a faint underline, so they do not rely on color alone. */
+.sec p a,
+.sec li a,
+.schedule td a,
+.site-footer a {
+  text-decoration: underline;
+  text-decoration-color: rgba(153, 0, 0, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.sec p a:hover,
+.sec li a:hover,
+.schedule td a:hover,
+.site-footer a:hover {
+  text-decoration-color: currentColor;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 20px 0;
+}
+
+ul,
+ol {
+  margin: 0 0 10px;
+  padding-left: 40px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: 10px 14px;
+  background: #ffffff;
+  font-weight: 700;
+}
+
+.skip:focus {
+  left: 8px;
+  top: 8px;
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--navy);
+}
+
+.navbar-inner {
+  max-width: var(--page);
+  min-height: var(--nav-h);
+  margin: 0 auto;
+  padding: 0 15px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  padding: 15px 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 26px;
+  color: var(--nav-text);
+}
+
+.brand:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding: 15px 20px;
+  line-height: 26px;
+  color: var(--nav-text);
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+}
+
+.navbar a:focus-visible,
+.nav-toggle:focus-visible {
+  outline-color: #ffffff;
+}
+
+.nav-toggle {
+  display: none;
+  margin: 0;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--nav-text);
+  background: transparent;
+  border: 1px solid rgba(236, 240, 241, 0.6);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ---------- Course header ---------- */
+
+.course-header {
+  position: relative;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 44px 120px 6px;
+  text-align: center;
+}
+
+.course-header h1 {
+  margin: 0 0 20px;
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.course-header .subtitle {
+  display: block;
+  margin-top: 20px;
+}
+
+.course-header .term {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* The university shield sits top right. */
+.jhu-logo {
+  position: absolute;
+  top: 38px;
+  right: 15px;
+}
+
+.jhu-logo img {
+  display: block;
+  width: auto;
+  height: 88px;
+}
+
+/* ---------- Sections ---------- */
+
+.sec {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 10px 15px;
+}
+
+.sec h2 {
+  margin: 20px 0 12px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--navy);
+}
+
+.sec p {
+  margin: 0 0 10px;
+}
+
+.sec li ul {
+  margin-bottom: 0;
+}
+
+.intro {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.intro p {
+  text-align: justify;
+}
+
+/* The CS department's integrity code is set in italics, as on the reference page. */
+.conduct-code {
+  padding: 4px 15px 0;
+  font-style: italic;
+}
+
+/* ---------- Staff band ---------- */
+
+.band {
+  background: var(--band);
+}
+
+.people {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 34px 15px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 30px;
+}
+
+.person {
+  display: block;
+  width: 170px;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  color: var(--link);
+}
+
+.person:hover {
+  text-decoration: none;
+}
+
+.person:hover .name {
+  text-decoration: underline;
+}
+
+.person .photo {
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.person .name,
+.person .role {
+  display: block;
+}
+
+/* ---------- Schedule table ---------- */
+
+.schedule {
+  width: 100%;
+  margin: 0 0 20px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.schedule th,
+.schedule td {
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.schedule th {
+  font-weight: 700;
+  vertical-align: bottom;
+  background: var(--head);
+  border-bottom: 2px solid var(--line);
+}
+
+.schedule td {
+  border-top: 1px solid var(--line);
+}
+
+.schedule tbody tr {
+  background: var(--row);
+}
+
+.schedule .col-date { width: 13%; }
+.schedule .col-topic { width: 38%; }
+.schedule .col-reading { width: 28%; }
+.schedule .col-events { width: 21%; }
+
+.schedule ul {
+  margin: 0;
+  padding-left: 26px;
+}
+
+.schedule p {
+  margin: 6px 0 0;
+}
+
+.schedule .date {
+  white-space: nowrap;
+}
+
+.schedule .tag {
+  display: block;
+  width: max-content;
+  margin: 4px 0 0;
+  padding: 0 7px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  color: #ffffff;
+  background: var(--navy);
+  border-radius: 9px;
+  vertical-align: 1px;
+}
+
+/* Graded work: the highlighted cell, as on the reference page */
+.schedule td.event {
+  text-align: center;
+  background: var(--event);
+  border: 2px solid var(--event-line);
+}
+
+/* Demo day */
+.schedule tr.demo {
+  background: var(--demo);
+}
+
+/* Optional labs and days without class */
+.schedule tr.aux td {
+  color: var(--muted);
+}
+
+/* ---------- Code, notes, and guide pages (setup.html) ---------- */
+
+code,
+kbd,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+code {
+  padding: 1px 4px;
+  font-size: 0.88em;
+  background: var(--head);
+  border-radius: 3px;
+}
+
+kbd {
+  padding: 1px 5px;
+  font-size: 0.85em;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+}
+
+pre {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--head);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+pre code {
+  padding: 0;
+  font-size: inherit;
+  background: none;
+}
+
+.sec li pre {
+  margin-top: 8px;
+}
+
+.note {
+  padding: 10px 14px;
+  background: var(--band);
+  border-radius: 4px;
+}
+
+.guide-header {
+  padding-top: 34px;
+  padding-bottom: 0;
+}
+
+.guide ol {
+  margin-bottom: 10px;
+}
+
+.guide li {
+  margin-bottom: 4px;
+}
+
+.help th:first-child {
+  width: 36%;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 10px 15px 60px;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.site-footer p {
+  margin: 0 0 4px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 760px) {
+  body {
+    font-size: 16px;
+  }
+
+  /* Without JavaScript the links simply wrap under the course number. */
+  .nav-toggle {
+    display: block;
+  }
+
+  .js .nav-links {
+    display: none;
+    width: 100%;
+    padding-bottom: 8px;
+  }
+
+  .js .nav-open .nav-links {
+    display: block;
+  }
+
+  .nav-links a {
+    padding: 10px 0;
+  }
+
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    background: transparent;
+    text-decoration: underline;
+  }
+
+  html:not(.js) .nav-toggle {
+    display: none;
+  }
+
+  .course-header {
+    padding: 28px 15px 6px;
+  }
+
+  .course-header h1 {
+    font-size: 26px;
+  }
+
+  .course-header .subtitle {
+    margin-top: 12px;
+    font-size: 22px;
+  }
+
+  .course-header .term {
+    font-size: 18px;
+  }
+
+  .header-marks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    margin-bottom: 16px;
+  }
+
+  .jhu-logo {
+    position: static;
+  }
+
+  .jhu-logo img {
+    height: 72px;
+  }
+
+  .intro p {
+    text-align: left;
+  }
+
+  ul,
+  ol {
+    padding-left: 24px;
+  }
+
+  /* The schedule turns into one block per meeting. */
+  .schedule thead {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .schedule,
+  .schedule tbody,
+  .schedule tr,
+  .schedule td {
+    display: block;
+    width: 100%;
+  }
+
+  .schedule tr {
+    padding: 8px 0;
+    border-top: 2px solid var(--line);
+  }
+
+  .schedule td {
+    padding: 4px 8px;
+    border-top: 0;
+  }
+
+  .schedule .date {
+    font-weight: 700;
+  }
+
+  .schedule .tag {
+    display: inline-block;
+    margin: 0 0 0 6px;
+  }
+
+  .schedule td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-top: 6px;
+    font-weight: 700;
+  }
+
+  .schedule td.event {
+    margin-top: 8px;
+    text-align: left;
+  }
+
+  .schedule td.event[data-label]::before {
+    display: none;
+  }
+
+  .help td:first-child {
+    font-weight: 700;
+  }
+
+  .guide-header {
+    padding-top: 24px;
+  }
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  .navbar {
+    position: static;
+    background: none;
+  }
+
+  .nav-links,
+  .nav-toggle,
+  .skip {
+    display: none !important;
+  }
+
+  .brand {
+    color: var(--ink);
+  }
+
+  .band {
+    background: none;
+  }
+
+  .schedule tr,
+  .person {
+    break-inside: avoid;
+  }
+}

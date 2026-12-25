@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setup guide | EN.601.213: AI Agents from Scratch</title>
+  <meta name="description" content="How to set up your laptop for AI Agents from Scratch (EN.601.213): Python, the course files, Ollama, and the course model, with a Google Colab fallback.">
+  <meta name="theme-color" content="#002d72">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.className += " js";</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="navbar" aria-label="Course sections">
+  <div class="navbar-inner">
+    <a class="brand" href="index.html">EN.601.213</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html#schedule">Schedule</a></li>
+      <li><a href="index.html#assignments">Assignments</a></li>
+      <li><a href="index.html#project">Final Project</a></li>
+      <li><a href="setup.html" aria-current="page">Setup</a></li>
+      <li><a href="index.html#conduct">Conduct</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="course-header guide-header" id="top">
+  <h1>Setup guide <span class="subtitle">EN.601.213 AI Agents from Scratch</span></h1>
+</header>
+
+<main id="main" class="guide">
+
+<section class="sec" aria-label="Overview">
+  <p>Do this before the first meeting if you can. It takes about 30 minutes, and most of that is waiting for one 3.4 GB download. If something does not work, bring the laptop to class anyway: the first lab begins with setup, and there is an optional help session on Thursday, January 14.</p>
+
+  <p><strong>You need</strong></p>
+  <ul>
+    <li>a laptop running macOS, Windows, or Linux, with 8 GB of RAM or more and about 6 GB of free disk space;</li>
+    <li>Python 3.9 or newer;</li>
+    <li>an internet connection for the downloads. After that, everything runs offline.</li>
+  </ul>
+
+  <p class="note">Less than 8 GB of RAM, or a laptop that is not yours to install things on? Use the smaller model in step 5, or skip to <a href="#colab">Google Colab</a>. Nothing in this course costs money.</p>
+
+  <p><strong>The steps</strong></p>
+  <ol>
+    <li><a href="#python">Check Python</a></li>
+    <li><a href="#files">Get the course files</a></li>
+    <li><a href="#packages">Install the Python packages</a></li>
+    <li><a href="#ollama">Install Ollama</a></li>
+    <li><a href="#model">Download the course model</a></li>
+    <li><a href="#check">Run the setup check</a></li>
+    <li><a href="#notebook">Open a notebook</a></li>
+  </ol>
+</section>
+
+<hr>
+
+<section class="sec" id="python">
+  <h2>1. Check Python</h2>
+  <p>Open a terminal. On macOS that is the Terminal app, on Windows it is PowerShell, and on Linux it is your usual terminal. Type the command for your system and press Enter.</p>
+  <p>macOS and Linux:</p>
+  <pre><code>python3 --version</code></pre>
+  <p>Windows:</p>
+  <pre><code>py --version</code></pre>
+  <p>(If Windows does not know <code>py</code>, try <code>python --version</code>, and use <code>python</code> wherever this guide says <code>py</code>.)</p>
+  <p>You should see <code>Python 3.9</code> or a higher number. If the command is not found, or the number is lower, install a current Python from <a href="https://www.python.org/downloads/">python.org/downloads</a> and open a new terminal.</p>
+</section>
+
+<hr>
+
+<section class="sec" id="files">
+  <h2>2. Get the course files</h2>
+  <p>The notebooks and starter code live in the course repository, <a href="https://github.com/Tajamul21/AI-Agents-from-scratch">github.com/Tajamul21/AI-Agents-from-scratch</a>.</p>
+  <p>If you use Git:</p>
+  <pre><code>git clone https://github.com/Tajamul21/AI-Agents-from-scratch.git
+cd AI-Agents-from-scratch</code></pre>
+  <p>If you do not: open the repository page, click the green <strong>Code</strong> button, choose <strong>Download ZIP</strong>, unzip it, and move into the folder in your terminal with <code>cd</code>.</p>
+  <p>New material is added before every meeting. With Git, run <code>git pull</code> in the folder to get it. Without Git, download the ZIP again.</p>
+</section>
+
+<hr>
+
+<section class="sec" id="packages">
+  <h2>3. Install the Python packages</h2>
+  <p>Run these commands inside the course folder. They create a private Python environment in a folder called <code>.venv</code>, so the course packages do not disturb anything else on your laptop.</p>
+  <p>macOS and Linux:</p>
+  <pre><code>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt</code></pre>
+  <p>Windows (PowerShell):</p>
+  <pre><code>py -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt</code></pre>
+  <p>When the environment is active, your prompt starts with <code>(.venv)</code>. You have to activate it again in every new terminal, with the second line above.</p>
+  <p class="note">If PowerShell refuses to run <code>Activate.ps1</code>, use the Command Prompt instead, where the second line is <code>.venv\Scripts\activate.bat</code>.</p>
+</section>
+
+<hr>
+
+<section class="sec" id="ollama">
+  <h2>4. Install Ollama</h2>
+  <p><a href="https://ollama.com">Ollama</a> is a free program that downloads open-weight language models and runs them on your own machine.</p>
+  <ul>
+    <li><strong>macOS and Windows:</strong> download the installer from <a href="https://ollama.com/download">ollama.com/download</a>, run it, and open the Ollama app once. It keeps running in the background, with an icon in the menu bar or the system tray.</li>
+    <li><strong>Linux:</strong> run the official install script.
+      <pre><code>curl -fsSL https://ollama.com/install.sh | sh</code></pre>
+    </li>
+  </ul>
+  <p>Open a new terminal and check that the command is there:</p>
+  <pre><code>ollama --version</code></pre>
+</section>
+
+<hr>
+
+<section class="sec" id="model">
+  <h2>5. Download the course model</h2>
+  <p>The course model is <code>qwen3.5:4b</code>, a small open-weight model of about four billion parameters. The download is 3.4 GB and happens once.</p>
+  <pre><code>ollama pull qwen3.5:4b</code></pre>
+  <p>Then say hello to it:</p>
+  <pre><code>ollama run qwen3.5:4b "Say hello in five words."</code></pre>
+  <p>The first answer takes a while, because the model has to be loaded into memory. The model may print its reasoning before the answer; that is normal, and the first lecture explains it.</p>
+  <p class="note"><strong>Smaller model.</strong> On a laptop with less than 8 GB of RAM, or if answers take longer than about half a minute, use <code>llama3.2:3b</code> instead (about 2 GB): <code>ollama pull llama3.2:3b</code>. Every notebook has one line near the top, <code>MODEL = "qwen3.5:4b"</code>, where you switch.</p>
+</section>
+
+<hr>
+
+<section class="sec" id="check">
+  <h2>6. Run the setup check</h2>
+  <p>With the environment from step 3 active, run:</p>
+  <pre><code>python labs/check_setup.py</code></pre>
+  <p>The script checks five things in order: Python, the <code>ollama</code> Python package, the Ollama server, the model, and one real question to the model. If a check fails, it stops and tells you the fix. When it prints <strong>All five checks passed</strong>, you are ready.</p>
+  <p>To check the smaller model instead, run <code>python labs/check_setup.py llama3.2:3b</code>.</p>
+</section>
+
+<hr>
+
+<section class="sec" id="notebook">
+  <h2>7. Open a notebook</h2>
+  <p>The labs are Jupyter notebooks. From the course folder, with the environment active:</p>
+  <pre><code>jupyter notebook</code></pre>
+  <p>Your browser opens with the course folder. Open <code>labs/python_refresher.ipynb</code> and run a cell with <kbd>Shift</kbd>+<kbd>Enter</kbd>.</p>
+  <p>If you prefer Visual Studio Code, install its Python and Jupyter extensions, open the course folder, open a notebook, and choose <code>.venv</code> as the kernel when it asks.</p>
+  <p><strong>Before the first meeting,</strong> work through <a href="https://github.com/Tajamul21/AI-Agents-from-scratch/blob/main/labs/python_refresher.ipynb">the Python refresher</a> if your Python is rusty. It takes 30 to 45 minutes, needs no model, and tells you at the end whether you are ready.</p>
+</section>
+
+<hr>
+
+<section class="sec" id="everyday">
+  <h2>Every time you come back</h2>
+  <ol>
+    <li>Make sure Ollama is running: open the app, or on Linux check that the service is up.</li>
+    <li>Open a terminal in the course folder and activate the environment: <code>source .venv/bin/activate</code> on macOS and Linux, <code>.venv\Scripts\Activate.ps1</code> on Windows.</li>
+    <li>Get the newest material with <code>git pull</code>, then start <code>jupyter notebook</code>.</li>
+  </ol>
+</section>
+
+<hr>
+
+<section class="sec" id="colab">
+  <h2>If your laptop cannot run the model: Google Colab</h2>
+  <p><a href="https://colab.research.google.com">Google Colab</a> runs notebooks on Google's machines, for free, in your browser. You need a Google account and nothing else. Every course notebook works there unchanged: its first cell notices that it is on Colab, installs Ollama, and downloads the model.</p>
+  <ol>
+    <li>Open the notebook through its <strong>Colab</strong> link in the <a href="index.html#schedule">schedule</a>.</li>
+    <li>In the menu, choose <strong>Runtime</strong>, then <strong>Change runtime type</strong>, select a <strong>GPU</strong>, and save. Without a GPU the model is very slow.</li>
+    <li>Run the first cell and wait. The installation and the download take a few minutes, and they are repeated every time you start a new Colab session.</li>
+    <li>Choose <strong>File</strong>, then <strong>Save a copy in Drive</strong>, so that your work is kept.</li>
+  </ol>
+  <p>The free tier of Colab has usage limits and disconnects after a period without activity. If that gets in your way, come to the optional lab and we will find something that works for you.</p>
+</section>
+
+<hr>
+
+<section class="sec" id="trouble">
+  <h2>When something goes wrong</h2>
+  <table class="schedule help">
+    <thead>
+      <tr><th scope="col">What you see</th><th scope="col">What to do</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>ollama: command not found</code></td>
+        <td>Ollama is not installed, or the terminal was opened before you installed it. Do step 4, then open a new terminal.</td>
+      </tr>
+      <tr>
+        <td>“Failed to connect to Ollama”, or the notebook says Ollama is not running</td>
+        <td>Open the Ollama app. On Linux, run <code>ollama serve</code> in a second terminal and leave it open.</td>
+      </tr>
+      <tr>
+        <td><code>address already in use</code> after <code>ollama serve</code></td>
+        <td>Ollama is already running. Nothing to fix.</td>
+      </tr>
+      <tr>
+        <td>A message that the model was <strong>not found</strong></td>
+        <td>The model has not been downloaded on this machine. Run <code>ollama pull qwen3.5:4b</code>.</td>
+      </tr>
+      <tr>
+        <td><code>No module named 'ollama'</code> in a notebook</td>
+        <td>The notebook is using a different Python from the one where you installed the packages. Activate the environment before you start Jupyter, or pick the <code>.venv</code> kernel in VS Code. As a quick fix, run <code>%pip install ollama</code> in a cell and restart the kernel.</td>
+      </tr>
+      <tr>
+        <td><code>externally-managed-environment</code> from pip</td>
+        <td>The environment from step 3 is not active. Activate it and run the install command again.</td>
+      </tr>
+      <tr>
+        <td>Answers take minutes, or the laptop freezes</td>
+        <td>Close the browser tabs and programs you are not using. If that is not enough, switch to <code>llama3.2:3b</code> (step 5), or use <a href="#colab">Colab</a>.</td>
+      </tr>
+      <tr>
+        <td>Anything else</td>
+        <td>Copy the last line of the error message and email it to <a href="mailto:tashraf4@jhu.edu">tashraf4@jhu.edu</a>, or bring the laptop to the optional lab on Thursday, January 14.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<hr>
+
+<section class="sec" id="after">
+  <h2>After the course</h2>
+  <p>To get the disk space back, delete the model with <code>ollama rm qwen3.5:4b</code> and uninstall Ollama like any other program. The course folder, including <code>.venv</code>, can simply be deleted.</p>
+</section>
+
+</main>
+
+<hr>
+
+<footer class="site-footer">
+  <p><a href="index.html">Back to the course page</a></p>
+  <p>Tajamul Ashraf, Department of Computer Science, Johns Hopkins University</p>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
